@@ -7,6 +7,13 @@
 
 > **Status publikasi:** Repositori dibuat dan diisi setelah eksperimen dikerjakan. Riwayat commit di sini mencatat pengarsipan dan pembaruan GitHub, **bukan** tanggal pelaksanaan masing-masing eksperimen. Hasil yang tersedia harus dibedakan dari eksekusi mandiri yang dilakukan mahasiswa.
 
+## Berkas proyek sebelumnya (UTS)
+
+- [Notebook EDA UTS](uts/01_EDA_Pemahaman_Dataset_Akang.ipynb)
+- [Notebook model UTS](uts/02_Model_Evaluasi_Akang.ipynb)
+
+Berkas UTS diarsipkan pada repositori ini **setelah** pengerjaan aslinya; tanggal commit bukan bukti waktu pelaksanaan UTS.
+
 ## Berkas yang sudah ada di repositori
 
 - [EDA dari sumber mentah](notebooks/00_EDA_Dari_Mentah.ipynb) — kode dan pemeriksaan sumber M5.
@@ -15,6 +22,8 @@
 - [Audit rolling-origin](notebooks/03_Rolling_Origin_dan_SHOS.ipynb) — diagnostik tiga jendela dan sensitivitas parameter.
 - [Kode Python](kode/) — salinan kode dari sel notebook untuk memudahkan penelusuran.
 - [Hasil ringkas](hasil/) — tabel perbandingan metrik, F1 tambahan, rolling-origin, dan peringkat sebagian fitur.
+- [Konfigurasi eksperimen utama](konfigurasi/eksperimen_UAS.json) — seed, split, parameter dan pemilihan fitur.
+- [Skrip Run All dan verifikasi metrik](scripts/) — berjalan setelah input data tersedia.
 - [Dependensi Python](requirements.txt).
 
 **Catatan:** CSV di folder `hasil/` merupakan **ringkasan yang dibulatkan dari artefak eksperimen tersimpan**, bukan pengganti CSV prediksi lengkap. Jangan hitung ulang metrik presisi penuh dari angka ringkasan yang dibulatkan.
