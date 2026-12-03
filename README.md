@@ -1,2 +1,70 @@
-# Akang-M5-SHOS-Machine-Learning
-Proyek Pembelajaran Mesin: Evaluasi SHOS, LightGBM, CatBoost, dan Random Forest pada prediksi penjualan intermiten M5 Walmart.
+# Kelompok Akang — Prediksi Penjualan Intermiten M5 Walmart
+
+**Mata kuliah:** Pembelajaran Mesin  
+**Masalah:** regresi jumlah unit penjualan per minggu untuk deret produk–toko intermiten dan lumpy  
+**Dataset:** M5 Walmart (tidak diganti antar milestone)  
+**Pendekatan tambahan:** fitur SHOS (*occurrence–size*, adaptasi), LightGBM, CatBoost, dan Random Forest.
+
+> **Status publikasi:** Repositori dibuat dan diisi setelah eksperimen dikerjakan. Riwayat commit di sini mencatat pengarsipan dan pembaruan GitHub, **bukan** tanggal pelaksanaan masing-masing eksperimen. Hasil yang tersedia harus dibedakan dari eksekusi mandiri yang dilakukan mahasiswa.
+
+## Berkas yang sudah ada di repositori
+
+- [EDA dari sumber mentah](notebooks/00_EDA_Dari_Mentah.ipynb) — kode dan pemeriksaan sumber M5.
+- [EDA mendalam](notebooks/01_EDA_Mendalam.ipynb) — 12 langkah pemeriksaan data, nol penjualan, dan pembagian waktu.
+- [Pemodelan 12 tahap — output eksekusi tersimpan](notebooks/02_Pemodelan_12_Tahap_RunAll_Bukti.ipynb) — SHOS, tuning, tiga algoritma × tiga set fitur, prediksi, F1 tambahan.
+- [Audit rolling-origin](notebooks/03_Rolling_Origin_dan_SHOS.ipynb) — diagnostik tiga jendela dan sensitivitas parameter.
+- [Kode Python](kode/) — salinan kode dari sel notebook untuk memudahkan penelusuran.
+- [Hasil ringkas](hasil/) — tabel perbandingan metrik, F1 tambahan, rolling-origin, dan peringkat sebagian fitur.
+- [Dependensi Python](requirements.txt).
+
+**Catatan:** CSV di folder `hasil/` merupakan **ringkasan yang dibulatkan dari artefak eksperimen tersimpan**, bukan pengganti CSV prediksi lengkap. Jangan hitung ulang metrik presisi penuh dari angka ringkasan yang dibulatkan.
+
+## Angka penting dan interpretasi
+
+Data: 3.049 produk × 10 toko = 30.490 deret; 277 minggu lengkap; 10.766 kandidat Intermittent/Lumpy; sampel pemodelan 600 deret (300 per kelas). Pembagian kronologis: train 193 minggu, validasi 42, test 42.
+
+Tiga set fitur: B0 = 24 fitur historis, B1 = 27 fitur (historis + 3 SHOS), B2 = 12 fitur terpilih berdasarkan training.
+
+| Kriteria | Hasil |
+|---|---|
+| Model dipilih berdasarkan **MAE validasi** | Random Forest B2, MAE 2,026496 |
+| MAE test terendah | Random Forest B1 + SHOS, MAE 2,232495 |
+| RMSE test terendah | CatBoost B1 + SHOS, RMSE 4,589432 |
+| R² test tertinggi | CatBoost B1 + SHOS, R² 0,768662 |
+| Dampak SHOS pada test | Penurunan MAE sekitar 0,76–0,82% untuk tiga model |
+| Hasil negatif rolling-origin | MAE membaik pada 9/9 perbandingan; RMSE memburuk pada 4/9 |
+
+**Jangan menyatakan satu model unggul pada semua metrik.** Keputusan model didasarkan pada validasi; hasil test tidak digunakan untuk memilih ulang model. Analisis F1 adalah tugas tambahan untuk mendeteksi minggu berpenjualan positif, **bukan** metrik utama regresi.
+
+## Cara menjalankan (setelah data dan skrip pendukung tersedia)
+
+1. Unduh/siapkan tiga sumber M5 asli (`sales_train_evaluation.csv`, `calendar.csv`, `sell_prices.csv`) sesuai dokumentasi sumber dataset.
+2. Siapkan **`data/HASIL_EDA_M5_SHOS.zip`** yang dibuat dalam proyek UTS/rekonstruksi EDA. Berkas ini **belum disimpan di GitHub** karena ukurannya besar; arsip sumber lengkap berada dalam paket proyek terpisah.
+3. Pastikan skrip rekonstruksi/audit yang dirujuk notebook 00 telah tersedia dalam folder `scripts/`. **Folder skrip pendukung tersebut belum seluruhnya dipublikasikan dalam commit awal ini.**
+4. Instal paket: `python -m pip install -r requirements.txt`.
+5. Buka notebook dari direktori akar proyek dengan Jupyter/VS Code; jalankan 00 → 01 → 02 → 03. Notebook 02 memiliki input ZIP EDA, sehingga akan gagal jika input belum tersedia.
+6. Simpan notebook dengan output aktual dari eksekusi mahasiswa, catat versi pustaka, dan cek apakah angka sesuai tabel.
+7. Jangan menganggap notebook 03 menjalankan seluruh pelatihan baru jika `RUN_FULL=False`; mode tersebut hanya mengaudit artefak yang sudah tersimpan.
+
+**Status teknis sebelumnya:** eksekusi pemodelan 13/13 sel pernah berhasil dan 655.200 baris prediksi terarsip dapat diverifikasi. Percobaan *Run All* tambahan dari paket final terakhir sempat terhenti karena timeout/kernel. **Publikasi berkas di GitHub bukan bukti bahwa setiap anggota kelompok telah menjalankan ulang eksperimennya.**
+
+## Catatan metodologis
+
+- Rentang train, validasi, test harus terurut waktu; perubahan fitur tidak boleh memakai informasi target masa depan.
+- Fitur SHOS adaptasi: `shos_q` = kecenderungan penjualan terjadi, `shos_z` = besaran ketika terjual, dan `shos_forecast = q × z`.
+- Pemilihan parameter serta model menggunakan validasi. Periode test pernah digunakan dalam pekerjaan UTS, sehingga independensi evaluasi test lintas milestone terbatas.
+- Eksperimen diagnostik rolling-origin di dalam periode train menggunakan prosedur berbeda, sehingga skor absolutnya tidak boleh disamakan dengan test utama.
+- Kekurangan yang dilaporkan: perbaikan MAE kecil, beberapa RMSE memburuk, B2 tidak selalu unggul, dan perubahan parameter SHOS tidak selalu membantu.
+
+## Berkas yang masih perlu ditambahkan
+
+- [ ] `laporan/Laporan_Milestone4_Akang_Final_Terverifikasi.pdf` (laporan akademik).
+- [ ] Skrip audit dan rekonstruksi dari paket final (untuk eksekusi EDA dari data mentah).
+- [ ] Berkas data input, atau tautan unduhan yang sah + manifest SHA-256 dan instruksi rekonstruksi.
+- [ ] CSV prediksi lengkap dan log eksekusi jika akan diterbitkan dan batas ukuran memungkinkan.
+- [ ] Bukti `Run All` ulang oleh mahasiswa setelah seluruh dependensi dan data tersedia.
+- [ ] Jurnal pendukung cukup dicantumkan sebagai **referensi dan DOI**, tidak perlu mengunggah PDF berhak cipta.
+
+## Penggunaan AI dan tanggung jawab penelitian
+
+AI digunakan sebagai alat bantu dalam penulisan, penataan kode, audit data, dan penyusunan dokumentasi. Hasil numerik yang dilaporkan berasal dari artefak eksperimen dan audit komputasi, bukan angka yang dipilih untuk memperbesar performa. Mahasiswa tetap bertanggung jawab menjalankan, memeriksa, memahami, serta menjelaskan eksperimennya sendiri.
