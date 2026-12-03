@@ -1,0 +1,12 @@
+fitur,ranking,jenis
+lag_1,1,historis
+rolling_mean_4,2,historis
+rolling_mean_8,3,historis
+shos_z,4,SHOS
+lag_4,5,historis
+lag_8,6,historis
+lag_2,7,historis
+shos_q,8,SHOS
+week_of_year,9,historis
+lag_3,10,historis
+shos_forecast,11,SHOS
