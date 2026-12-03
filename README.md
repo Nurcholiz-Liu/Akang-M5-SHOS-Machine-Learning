@@ -36,11 +36,11 @@ Tiga set fitur: B0 = 24 fitur historis, B1 = 27 fitur (historis + 3 SHOS), B2 = 
 
 | Kriteria | Hasil |
 |---|---|
-| Model dipilih berdasarkan **MAE validasi** | Random Forest B2, MAE 2,026496 |
-| MAE test terendah | Random Forest B1 + SHOS, MAE 2,232495 |
+| Model dipilih berdasarkan **MAE validasi terbaru** | Random Forest B1, MAE 2,0277 (nilai tercetak Colab) |
+| MAE test terendah terbaru | Random Forest B1 + SHOS, MAE 2,2311 (nilai tercetak Colab) |
 | RMSE test terendah | CatBoost B1 + SHOS, RMSE 4,589432 |
-| R² test tertinggi | CatBoost B1 + SHOS, R² 0,768662 |
-| Dampak SHOS pada test | Penurunan MAE sekitar 0,76–0,82% untuk tiga model |
+| R² test | Nilai arsip tersedia untuk beberapa model; **R² Random Forest terbaru belum dihitung ulang dari CSV prediksi baru** |
+| Dampak SHOS pada test terbaru | Penurunan MAE sekitar 0,76–0,88% untuk tiga model |
 | Hasil negatif rolling-origin | MAE membaik pada 9/9 perbandingan; RMSE memburuk pada 4/9 |
 
 **Jangan menyatakan satu model unggul pada semua metrik.** Keputusan model didasarkan pada validasi; hasil test tidak digunakan untuk memilih ulang model. Analisis F1 adalah tugas tambahan untuk mendeteksi minggu berpenjualan positif, **bukan** metrik utama regresi.
@@ -65,12 +65,17 @@ Tiga set fitur: B0 = 24 fitur historis, B1 = 27 fitur (historis + 3 SHOS), B2 = 
 - Eksperimen diagnostik rolling-origin di dalam periode train menggunakan prosedur berbeda, sehingga skor absolutnya tidak boleh disamakan dengan test utama.
 - Kekurangan yang dilaporkan: perbaikan MAE kecil, beberapa RMSE memburuk, B2 tidak selalu unggul, dan perubahan parameter SHOS tidak selalu membantu.
 
+## Bukti eksekusi Google Colab yang lebih baru (hasil utama)
+Output program setelah run di Colab menunjukkan bahwa Random Forest **B1** menghasilkan MAE validasi 2,0277, lebih rendah daripada B2 2,0298; pada test B1 memperoleh MAE 2,2311 (B2 2,2335). Precision–recall–F1 untuk Random Forest B1 adalah 0,7933 / 0,9203 / 0,8521, dengan confusion matrix TN 4.415, FP 4.020, FN 1.337, TP 15.428.
+
+**Pemisahan bukti:** notebook tersimpan di folder `notebooks/` merupakan arsip run pemodelan sebelumnya. Ringkasan Colab terbaru ada dalam folder [hasil_eksekusi_mahasiswa](hasil_eksekusi_mahasiswa/), disalin sesuai pembulatan output gambar. Kedua eksekusi tidak boleh dicampur sebagai satu hasil. **File prediksi penuh dan notebook hasil Run All terbaru belum diarsipkan di repositori**, sehingga R² dan galat per kelas Random Forest terbaru belum dikonfirmasi presisi penuh.
+
 ## Berkas yang masih perlu ditambahkan
 
 - [ ] `laporan/Laporan_Milestone4_Akang_Final_Terverifikasi.pdf` (laporan akademik).
 - [ ] Skrip audit dan rekonstruksi dari paket final (untuk eksekusi EDA dari data mentah).
 - [ ] Berkas data input, atau tautan unduhan yang sah + manifest SHA-256 dan instruksi rekonstruksi.
-- [ ] CSV prediksi lengkap dan log eksekusi jika akan diterbitkan dan batas ukuran memungkinkan.
+- [ ] CSV prediksi lengkap **eksekusi Colab terbaru** beserta log yang cocok dengan screenshot dan notebook terbaru.
 - [ ] Bukti `Run All` ulang oleh mahasiswa setelah seluruh dependensi dan data tersedia.
 - [ ] Jurnal pendukung cukup dicantumkan sebagai **referensi dan DOI**, tidak perlu mengunggah PDF berhak cipta.
 
