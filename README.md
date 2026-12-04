@@ -2,6 +2,15 @@
 
 Proyek berkelanjutan tentang **prediksi jumlah unit penjualan mingguan produk intermiten** menggunakan dataset **M5 Walmart**. Dataset dan masalah prediksi **tidak diganti** untuk mendapatkan nilai model yang lebih bagus.
 
+## Navigasi sederhana untuk dosen
+
+| Tahap | EDA | Laporan | Code .ipynb |
+|---|---|---|---|
+| Milestone 1 | [EDA](Milestone1/EDA/) | [Laporan](Milestone1/laporan/) | [Code](Milestone1/Code/) |
+| Milestone 4 | [EDA](Milestone4/EDA/) | [Laporan](Milestone4/laporan/) | [Code](Milestone4/Code/) |
+
+**Status berkas laporan:** Word/PDF versi terbaru tersimpan dalam ZIP paket lengkap, tetapi **belum semuanya diunggah ke folder laporan GitHub**. Notebook *Run All* pada Milestone4/Code adalah run kontrol AI, bukan notebook hasil Colab mahasiswa yang terakhir. Berkas lama tidak dihapus untuk menjaga riwayat audit.
+
 ## Dua milestone utama
 
 | Tahap | Folder GitHub | Isi |
