@@ -1,0 +1,4 @@
+Model,Threshold_validasi_unit,Precision_test,Recall_test,F1_test,Jumlah_test,TN,FP,FN,TP,sumber
+LightGBM,0.85,0.7878,0.9250,0.8509,25200,,,,,Output Colab terbaru
+CatBoost,0.85,0.7876,0.9219,0.8495,25200,,,,,Output Colab terbaru
+RandomForest,0.80,0.7933,0.9203,0.8521,25200,4415,4020,1337,15428,Output Colab terbaru
