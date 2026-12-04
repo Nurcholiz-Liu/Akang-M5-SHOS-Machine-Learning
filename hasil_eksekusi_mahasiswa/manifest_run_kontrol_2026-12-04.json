@@ -1,0 +1,31 @@
+{
+  "run_type": "komputasi_terkontrol_oleh_asisten_bukan_mahasiswa",
+  "tanggal_UTC": "2026-12-04",
+  "status": "LULUS_13_DARI_13_SEL",
+  "EDA_ZIP_sha256": "d89b24fd3ebe12bd8b67c6161495359d40b47de7cf5044d8d0b32c1f6c61ece9",
+  "prediksi_csv_tanpa_kompresi_SHA256": "aad6735757cc216e17f4e8b1468e385e49cc53ee980e0a8953c05ca9f63ef682",
+  "jumlah_baris_prediksi": 655200,
+  "jumlah_varian_dengan_baseline": 26,
+  "python": "3.13.5",
+  "pandas": "2.2.3",
+  "numpy": "2.3.5",
+  "sklearn": "1.8.0",
+  "lightgbm": "4.6.0",
+  "catboost": "1.2.8",
+  "random_forest_run_kontrol": {
+    "B1_validasi_MAE": 2.026781,
+    "B2_validasi_MAE": 2.026496,
+    "B1_test_MAE": 2.232495,
+    "B2_test_MAE": 2.232844,
+    "B1_test_F1": 0.852512,
+    "R2_B1_test": 0.766531
+  },
+  "random_forest_colab_tercetak": {
+    "B1_validasi_MAE": 2.0277,
+    "B2_validasi_MAE": 2.0298,
+    "B1_test_MAE": 2.2311,
+    "B2_test_MAE": 2.2335,
+    "B1_test_F1": 0.8521
+  },
+  "batas_klaim": "Dua run berbeda. Prediksi lengkap dari run Colab belum tersedia; analisis tingkat baris kontrol tidak boleh dianggap hasil Colab."
+}
