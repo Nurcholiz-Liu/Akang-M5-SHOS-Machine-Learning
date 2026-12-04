@@ -1,87 +1,47 @@
-# Kelompok Akang — Prediksi Penjualan Intermiten M5 Walmart
+# Kelompok Akang — Pembelajaran Mesin M5 Walmart
 
-**Mata kuliah:** Pembelajaran Mesin  
-**Masalah:** regresi jumlah unit penjualan per minggu untuk deret produk–toko intermiten dan lumpy  
-**Dataset:** M5 Walmart (tidak diganti antar milestone)  
-**Pendekatan tambahan:** fitur SHOS (*occurrence–size*, adaptasi), LightGBM, CatBoost, dan Random Forest.
+Proyek berkelanjutan tentang **prediksi jumlah unit penjualan mingguan produk intermiten** menggunakan dataset **M5 Walmart**. Dataset dan masalah prediksi **tidak diganti** untuk mendapatkan nilai model yang lebih bagus.
 
-> **Status audit 4 Desember 2026:** dokumen Word/PDF terbaru adalah `Laporan_Akang_Milestone4_Audit_Reproduksi_Terpisah` (81 halaman, Lampiran J). Audit terkontrol 13/13 sel berhasil mengulang 655.200 prediksi *run arsip*, tetapi tidak mereproduksi angka Random Forest yang terlihat di screenshot Colab terbaru. Karena itu hasil kedua eksekusi sengaja dipisahkan. [Rincian audit](hasil_eksekusi_mahasiswa/AUDIT_REPRODUKSI_2026-12-04.md). **PDF 81 halaman belum terunggah ke GitHub**; PDF berkas lain di folder laporan adalah versi sebelumnya. Arsip prediksi lengkap dari run Colab terbaru belum diterima sehingga R², galat per kelas, dan bootstrap run terbaru belum dapat diklaim.
+## Dua milestone utama
 
-> **Status publikasi:** Repositori dibuat dan diisi setelah eksperimen dikerjakan. Riwayat commit di sini mencatat pengarsipan dan pembaruan GitHub, **bukan** tanggal pelaksanaan masing-masing eksperimen. Hasil yang tersedia harus dibedakan dari eksekusi mandiri yang dilakukan mahasiswa.
+| Tahap | Folder GitHub | Isi |
+|---|---|---|
+| **Milestone 1 (UTS)** | [Milestone1](Milestone1/) | Notebook EDA UTS, LightGBM dan CatBoost awal; laporan UTS ada pada paket ZIP |
+| **Milestone 4** | [Milestone4](Milestone4/) | EDA M5, fitur SHOS, LightGBM/CatBoost/Random Forest, kode, konfigurasi, tabel komparatif, audit dan referensi |
 
-## Berkas proyek sebelumnya (UTS)
+**Berkas proyek final yang diunduh dari ChatGPT** disusun dalam satu ZIP dengan folder `Milestone1/` dan `Milestone4/`. Struktur GitHub baru ini dibuat tanpa menghapus folder lama `uts/`, `notebooks/`, `kode/`, atau `hasil/` agar jejak proyek terdahulu tetap tersedia.
 
-- [Notebook EDA UTS](uts/01_EDA_Pemahaman_Dataset_Akang.ipynb)
-- [Notebook model UTS](uts/02_Model_Evaluasi_Akang.ipynb)
+## Perubahan model dan arah penelitian
 
-Berkas UTS diarsipkan pada repositori ini **setelah** pengerjaan aslinya; tanggal commit bukan bukti waktu pelaksanaan UTS.
+- **Masalah/target:** prediksi jumlah unit terjual per minggu untuk deret produk–toko intermiten dan lumpy dari M5.
+- **UTS:** LightGBM dan CatBoost dengan 24 fitur historis.
+- **Milestone 4:** tiga fitur SHOS (`shos_q`, `shos_z`, `shos_forecast`); kandidat Random Forest; set fitur B0=24, B1=27, B2=12.
+- **Hasil sementara:** SHOS menurunkan MAE numerik sekitar 0,76–0,88%; perbaikannya **kecil** dan beberapa RMSE rolling-origin memburuk.
+- **Rencana selanjutnya:** analisis galat besar, kestabilan fitur dan model, serta evaluasi temporal tambahan; tidak mengubah dataset atau masalah.
 
-## Berkas yang sudah ada di repositori
+## Kejujuran hasil dan keterbatasan
 
-- [EDA dari sumber mentah](notebooks/00_EDA_Dari_Mentah.ipynb) — kode dan pemeriksaan sumber M5.
-- [EDA mendalam](notebooks/01_EDA_Mendalam.ipynb) — 12 langkah pemeriksaan data, nol penjualan, dan pembagian waktu.
-- [Pemodelan 12 tahap — output eksekusi tersimpan](notebooks/02_Pemodelan_12_Tahap_RunAll_Bukti.ipynb) — SHOS, tuning, tiga algoritma × tiga set fitur, prediksi, F1 tambahan.
-- [Audit rolling-origin](notebooks/03_Rolling_Origin_dan_SHOS.ipynb) — diagnostik tiga jendela dan sensitivitas parameter.
-- [Kode Python](kode/) — salinan kode dari sel notebook untuk memudahkan penelusuran.
-- [Hasil ringkas](hasil/) — tabel perbandingan metrik, F1 tambahan, rolling-origin, dan peringkat sebagian fitur.
-- [Konfigurasi eksperimen utama](konfigurasi/eksperimen_UAS.json) — seed, split, parameter dan pemilihan fitur.
-- [Skrip Run All dan verifikasi metrik](scripts/) — berjalan setelah input data tersedia.
-- [Dependensi Python](requirements.txt).
+**Dua eksekusi berbeda, jangan digabung sebagai satu hasil:**
 
-**Catatan:** CSV di folder `hasil/` merupakan **ringkasan yang dibulatkan dari artefak eksperimen tersimpan**, bukan pengganti CSV prediksi lengkap. Jangan hitung ulang metrik presisi penuh dari angka ringkasan yang dibulatkan.
+| Sumber bukti | MAE test RF B1 | F1 test RF B1 | Status |
+|---|---:|---:|---|
+| Screenshot Colab mahasiswa | 2,2311 | 0,8521 | Prediksi tingkat baris dari run ini **belum diunggah** |
+| Run kontrol dengan alat bantu AI (13/13 sel) | 2,232495 | 0,852512 | 655.200 baris prediksi tersedia dalam **ZIP lengkap**, belum di GitHub |
 
-## Angka penting dan interpretasi
+Pada screenshot terbaru, B1 memperoleh MAE validasi terendah; pada run kontrol, B2 unggul tipis. Jangan menyatakan pemilihan B1/B2 stabil tanpa pemeriksaan lanjutan. Kode, konfigurasi, tabel ringkas dan manifest tercatat di [Milestone4](Milestone4/).
 
-Data: 3.049 produk × 10 toko = 30.490 deret; 277 minggu lengkap; 10.766 kandidat Intermittent/Lumpy; sampel pemodelan 600 deret (300 per kelas). Pembagian kronologis: train 193 minggu, validasi 42, test 42.
+## Status file yang masih harus dilengkapi di GitHub
 
-Tiga set fitur: B0 = 24 fitur historis, B1 = 27 fitur (historis + 3 SHOS), B2 = 12 fitur terpilih berdasarkan training.
+**PDF dan DOCX terbaru tersimpan di paket ZIP lengkap tetapi belum berada di folder milestone pada GitHub**, karena koneksi penulisan yang digunakan di sini mendukung pembuatan file teks/notebook/CSV tetapi tidak mengunggah PDF/DOCX biner dari penyimpanan kerja.
 
-| Kriteria | Hasil |
-|---|---|
-| Model dipilih berdasarkan **MAE validasi terbaru** | Random Forest B1, MAE 2,0277 (nilai tercetak Colab) |
-| MAE test terendah terbaru | Random Forest B1 + SHOS, MAE 2,2311 (nilai tercetak Colab) |
-| RMSE test terendah | CatBoost B1 + SHOS, RMSE 4,589432 |
-| R² test | Nilai arsip tersedia untuk beberapa model; **R² Random Forest terbaru belum dihitung ulang dari CSV prediksi baru** |
-| Dampak SHOS pada test terbaru | Penurunan MAE sekitar 0,76–0,88% untuk tiga model |
-| Hasil negatif rolling-origin | MAE membaik pada 9/9 perbandingan; RMSE memburuk pada 4/9 |
+- [Unggah PDF Milestone 1](https://github.com/Nurcholiz-Liu/Akang-M5-SHOS-Machine-Learning/upload/main/Milestone1/laporan): `Laporan_Milestone1_UTS_Revisi_Final.pdf`.
+- [Unggah Word dan PDF Milestone 4](https://github.com/Nurcholiz-Liu/Akang-M5-SHOS-Machine-Learning/upload/main/Milestone4/laporan): `Laporan_Milestone4_Akang_Audit_Terbaru.docx` dan `Laporan_Milestone4_Akang_Audit_Terbaru.pdf`.
+- Data EDA yang berukuran besar disediakan pada ZIP lengkap. Upload data besar ke repositori publik tidak diwajibkan jika sumber, hash dan jalur reproduksinya jelas.
+- Tangkapan layar asli Tahap 2–12 dan grafik F1 tersedia pada ZIP lengkap; unggah bukti yang diperlukan ke [Milestone4/bukti_output_colab](Milestone4/bukti_output_colab/) bila diwajibkan dosen.
+- `prediksi_seluruh_varian.csv.gz` dari run **Colab mahasiswa** dan notebook .ipynb dengan output yang sama belum tersedia. Mohon jangan mengklaim audit terbit lengkap sebelum kedua file itu ada.
 
-**Jangan menyatakan satu model unggul pada semua metrik.** Keputusan model didasarkan pada validasi; hasil test tidak digunakan untuk memilih ulang model. Analisis F1 adalah tugas tambahan untuk mendeteksi minggu berpenjualan positif, **bukan** metrik utama regresi.
+## Referensi dan aturan penggunaan AI
 
-## Cara menjalankan (setelah data dan skrip pendukung tersedia)
+Daftar pustaka dan sumber dataset tercantum di [Milestone4/referensi](Milestone4/referensi/). AI digunakan sebagai alat bantu penyusunan/analisis dan run kontrol; hal itu **tidak menggantikan eksperimen dan pemahaman kelompok**. Jangan mengarang output atau mengubah data untuk menyesuaikan laporan.
 
-1. Unduh/siapkan tiga sumber M5 asli (`sales_train_evaluation.csv`, `calendar.csv`, `sell_prices.csv`) sesuai dokumentasi sumber dataset.
-2. Siapkan **`data/HASIL_EDA_M5_SHOS.zip`** yang dibuat dalam proyek UTS/rekonstruksi EDA. Berkas ini **belum disimpan di GitHub** karena ukurannya besar; arsip sumber lengkap berada dalam paket proyek terpisah.
-3. Pastikan skrip rekonstruksi/audit yang dirujuk notebook 00 telah tersedia dalam folder `scripts/`. **Folder skrip pendukung tersebut belum seluruhnya dipublikasikan dalam commit awal ini.**
-4. Instal paket: `python -m pip install -r requirements.txt`.
-5. Buka notebook dari direktori akar proyek dengan Jupyter/VS Code; jalankan 00 → 01 → 02 → 03. Notebook 02 memiliki input ZIP EDA, sehingga akan gagal jika input belum tersedia.
-6. Simpan notebook dengan output aktual dari eksekusi mahasiswa, catat versi pustaka, dan cek apakah angka sesuai tabel.
-7. Jangan menganggap notebook 03 menjalankan seluruh pelatihan baru jika `RUN_FULL=False`; mode tersebut hanya mengaudit artefak yang sudah tersimpan.
-
-**Status teknis sebelumnya:** eksekusi pemodelan 13/13 sel pernah berhasil dan 655.200 baris prediksi terarsip dapat diverifikasi. Percobaan *Run All* tambahan dari paket final terakhir sempat terhenti karena timeout/kernel. **Publikasi berkas di GitHub bukan bukti bahwa setiap anggota kelompok telah menjalankan ulang eksperimennya.**
-
-## Catatan metodologis
-
-- Rentang train, validasi, test harus terurut waktu; perubahan fitur tidak boleh memakai informasi target masa depan.
-- Fitur SHOS adaptasi: `shos_q` = kecenderungan penjualan terjadi, `shos_z` = besaran ketika terjual, dan `shos_forecast = q × z`.
-- Pemilihan parameter serta model menggunakan validasi. Periode test pernah digunakan dalam pekerjaan UTS, sehingga independensi evaluasi test lintas milestone terbatas.
-- Eksperimen diagnostik rolling-origin di dalam periode train menggunakan prosedur berbeda, sehingga skor absolutnya tidak boleh disamakan dengan test utama.
-- Kekurangan yang dilaporkan: perbaikan MAE kecil, beberapa RMSE memburuk, B2 tidak selalu unggul, dan perubahan parameter SHOS tidak selalu membantu.
-
-## Bukti eksekusi Google Colab yang lebih baru (hasil utama)
-Output program setelah run di Colab menunjukkan bahwa Random Forest **B1** menghasilkan MAE validasi 2,0277, lebih rendah daripada B2 2,0298; pada test B1 memperoleh MAE 2,2311 (B2 2,2335). Precision–recall–F1 untuk Random Forest B1 adalah 0,7933 / 0,9203 / 0,8521, dengan confusion matrix TN 4.415, FP 4.020, FN 1.337, TP 15.428.
-
-**Pemisahan bukti:** notebook tersimpan di folder `notebooks/` merupakan arsip run pemodelan sebelumnya. Ringkasan Colab terbaru ada dalam folder [hasil_eksekusi_mahasiswa](hasil_eksekusi_mahasiswa/), disalin sesuai pembulatan output gambar. Kedua eksekusi tidak boleh dicampur sebagai satu hasil. **File prediksi penuh dan notebook hasil Run All terbaru belum diarsipkan di repositori**, sehingga R² dan galat per kelas Random Forest terbaru belum dikonfirmasi presisi penuh.
-
-## Berkas yang masih perlu ditambahkan
-
-- [ ] Unggah `laporan/Laporan_Akang_Milestone4_Audit_Reproduksi_Terpisah.pdf` (81 halaman). PDF lama sudah ada namun belum mencakup Lampiran J.
-- [ ] Skrip audit dan rekonstruksi dari paket final (untuk eksekusi EDA dari data mentah).
-- [ ] Berkas data input, atau tautan unduhan yang sah + manifest SHA-256 dan instruksi rekonstruksi.
-- [ ] CSV prediksi lengkap **eksekusi Colab terbaru** beserta log yang cocok dengan screenshot dan notebook terbaru.
-- [ ] Bukti `Run All` ulang oleh mahasiswa: unduh notebook .ipynb dan prediksi CSV dari run Colab yang sama (run kontrol asisten bukan pengganti).
-- [ ] Untuk mengunduh artefak Colab dalam satu ZIP: jalankan [skrip ekspor bukti](scripts/ekspor_hasil_terbaru_colab.py) di akhir run.
-- [ ] Jurnal pendukung cukup dicantumkan sebagai **referensi dan DOI**, tidak perlu mengunggah PDF berhak cipta.
-
-## Penggunaan AI dan tanggung jawab penelitian
-
-AI digunakan sebagai alat bantu dalam penulisan, penataan kode, audit data, dan penyusunan dokumentasi. Hasil numerik yang dilaporkan berasal dari artefak eksperimen dan audit komputasi, bukan angka yang dipilih untuk memperbesar performa. Mahasiswa tetap bertanggung jawab menjalankan, memeriksa, memahami, serta menjelaskan eksperimennya sendiri.
+Arsip penjelasan GitHub sebelumnya tetap tersedia pada [arsip_dokumentasi](arsip_dokumentasi/).
