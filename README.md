@@ -5,6 +5,8 @@
 **Dataset:** M5 Walmart (tidak diganti antar milestone)  
 **Pendekatan tambahan:** fitur SHOS (*occurrence–size*, adaptasi), LightGBM, CatBoost, dan Random Forest.
 
+> **Status laporan per 4 Desember 2026:** versi terbaru adalah `Laporan_Akang_Milestone4_Final_Konsisten_Sumber.pdf` (79 halaman), hasil perbaikan audit konsistensi. PDF yang saat ini terunggah di folder [laporan](laporan/) masih **versi terdahulu**, sehingga belum boleh dianggap final. Petunjuk penyelesaiannya ada di [laporan/README.md](laporan/README.md). Notebook dan CSV penuh dari run Colab terbaru masih perlu diekspor agar metrik turunan dapat dihitung tanpa mencampur hasil dua eksekusi. Skrip [audit terbaru](scripts/audit_colab_terbaru.py) telah diperbaiki menggunakan `y_pred >= threshold` dan melaporkan galat per kelas serta minggu nol/positif dari CSV run yang sama.
+
 > **Status publikasi:** Repositori dibuat dan diisi setelah eksperimen dikerjakan. Riwayat commit di sini mencatat pengarsipan dan pembaruan GitHub, **bukan** tanggal pelaksanaan masing-masing eksperimen. Hasil yang tersedia harus dibedakan dari eksekusi mandiri yang dilakukan mahasiswa.
 
 ## Berkas proyek sebelumnya (UTS)
