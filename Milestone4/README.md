@@ -1,31 +1,22 @@
-# Milestone 4 — Pengembangan SHOS dan Komparasi Model
+# Milestone 4 — Berkas utama untuk pengumpulan
 
-Ini **kelanjutan Milestone 1**, bukan penelitian baru. Dataset, target regresi dan pembagian waktu tetap M5 Walmart; model LightGBM/CatBoost lama dipertahankan dan **Random Forest** ditambahkan sebagai pembanding.
+Ini merupakan **kelanjutan Milestone 1** dengan dataset M5 Walmart dan target prediksi unit penjualan mingguan yang tetap sama.
 
-## Yang sudah tersedia di GitHub
-- [EDA dari data mentah](notebooks/00_EDA_Dari_Data_Mentah.ipynb)
-- [EDA mendalam](notebooks/01_UAS_EDA_Analisis_Mendalam.ipynb)
-- [Notebook 12 tahap pemodelan dari RUN KONTROL AI](notebooks/02_Model_RunAll_KONTROL_AI.ipynb) (13/13 sel kode terisi output)
-- [Rolling-origin dan sensitivitas SHOS](notebooks/03_Rolling_Origin_dan_Sensitivitas.ipynb)
-- [Kode Python](kode/), [konfigurasi](konfigurasi/), [metrik](hasil/), [referensi](referensi/), [panduan input EDA](EDA/) dan [requirements.txt](requirements.txt).
+## Tiga kelompok berkas utama
 
-## Laporan Word dan PDF
-Dokumen utama paling baru adalah **81 halaman**, dengan nama:
-- `Laporan_Milestone4_Akang_Audit_Terbaru.docx`
-- `Laporan_Milestone4_Akang_Audit_Terbaru.pdf`
+1. **[EDA](EDA/)** — dua notebook: pemeriksaan data mentah dan analisis mendalam. Notebook ini mendokumentasikan 30.490 deret, 277 minggu, 10.766 kandidat, dan pemilihan 600 sampel.
+2. **[laporan](laporan/)** — Word dan PDF versi terbaru, berisi diagnosis awal, eksperimen A/B, bukti tabel/grafik, hasil yang membaik maupun memburuk, keterbatasan, dan rekomendasi tahap berikutnya. **PDF/Word terbaru belum terunggah ke GitHub**; petunjuk unggah ada di folder laporan.
+3. **[kode](kode/)** — buka `02_Pemodelan_SHOS_Run_Kontrol.ipynb` untuk model dan evaluasi serta `03_Rolling_Origin_SHOS.ipynb` untuk pengujian diagnostik. `requirements.txt` memuat dependensi.
 
-**Kedua berkas ada di ZIP unduhan, namun belum berhasil dikirim sebagai biner ke GitHub.** Saat baru dilengkapi unggah manual di [folder laporan](laporan/), barulah tandai sebagai siap dikumpulkan.
+Folder tambahan di sini merupakan **arsip dan bukti pendukung**, tidak wajib dibaca berurutan untuk memahami penelitian. Berkas tidak dihapus agar riwayat eksperimen tetap dapat diperiksa.
 
-## Dua eksekusi yang tidak boleh dicampur
-- **Colab mahasiswa (bukti tangkapan layar):** Random Forest B1 MAE validasi 2,0277; test 2,2311; F1 test 0,8521. File CSV prediksi per baris dari run yang sama **belum didapatkan**.
-- **Run kontrol AI (13/13 sel sukses):** B1 MAE validasi 2,026781; test 2,232495; F1 test 0,852512; 655.200 baris prediksi tersedia di paket lengkap.
+## Hal penting untuk dosen
 
-Keduanya bukan eksperimen dengan output identik. Hasil diagnostik rolling-origin dan sensitivitas juga merupakan eksperimen tambahan terpisah. Jangan menyalin R², galat per kelompok, atau bootstrap dari run kontrol sebagai hasil Colab terbaru.
+- Model awal LightGBM/CatBoost dipertahankan; pengembangan menggunakan SHOS dan Random Forest.
+- SHOS menurunkan MAE pada percobaan yang dicatat, tetapi peningkatannya kecil. RMSE memburuk pada 4 dari 9 perbandingan rolling-origin.
+- **Screenshot Colab mahasiswa:** Random Forest B1 validasi MAE 2,0277; test 2,2311; F1 0,8521.
+- **Run kontrol AI:** Random Forest B1 test MAE 2,232495; F1 0,852512. Hasilnya berbeda sedikit dan tidak boleh dicampur sebagai satu eksekusi.
+- Notebook `02_Pemodelan_SHOS_Run_Kontrol.ipynb` berisi output run kontrol, **bukan** bukti mahasiswa menjalankan model sendiri. Notebook dan CSV prediksi lengkap dari run Colab mahasiswa masih perlu diekspor untuk audit.
+- Data M5 dan arsip `HASIL_EDA_M5_SHOS.zip` tersedia melalui paket proyek lengkap terpisah; **tidak disertakan dalam paket GitHub ringkas**.
 
-**Kesimpulan sementara:** SHOS membantu MAE sekitar 0,76–0,88%, namun peningkatan kecil dan RMSE memburuk dalam 4/9 perbandingan rolling-origin. Belum dapat diklaim unggul pada semua metrik.
-
-## Berkas pengumpulan yang diwajibkan
-PDF laporan, notebook/source dengan output, metode/representasi fitur, tabel hasil komparatif, grafik/bukti eksperimen, pembahasan keterbatasan dan model yang diusulkan ke tahap berikutnya. Word disertakan dalam ZIP karena pengguna memintanya. Jangan unggah jurnal berhak cipta tanpa izin.
-
-## Agar seluruh eksperimen bisa diulang
-Input `HASIL_EDA_M5_SHOS.zip` tersedia dalam ZIP lengkap di folder Milestone4/data, **belum ditambahkan ke GitHub karena ukuran**. Mahasiswa perlu menjalankan sendiri notebook dan mengekspor `prediksi_seluruh_varian.csv.gz` dari eksekusi Colab terbaru, serta notebook .ipynb dengan outputnya.
+**Status pengumpulan:** bukti pemodelan, EDA, dan kode tersedia, tetapi file PDF/Word terbaru masih perlu diunggah dan prediksi dari Colab mahasiswa masih perlu disimpan. Jangan mengklaim seluruh audit telah selesai.

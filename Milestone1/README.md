@@ -1,14 +1,9 @@
-# Milestone 1 — UTS / Model Awal
+# Milestone 1 (UTS) — Proyek awal
 
-**Proyek yang sama:** prediksi jumlah unit penjualan mingguan pada dataset M5 Walmart, khusus deret penjualan intermiten.
+Dataset M5 Walmart, target unit penjualan mingguan untuk deret produk–toko intermiten.
 
-Berkas yang tersedia:
-- [01 EDA UTS](notebooks/01_EDA_Pemahaman_Dataset_Akang.ipynb)
-- [02 Model awal UTS](notebooks/02_Model_Evaluasi_Akang.ipynb)
+- **[EDA](EDA/)**: notebook eksplorasi awal.
+- **[Kode](Kode/)**: notebook eksperimen LightGBM dan CatBoost.
+- **[laporan](laporan/)**: laporan PDF UTS terdapat dalam ZIP proyek yang dibagikan, tetapi belum masuk ke folder GitHub.
 
-Model awal: **LightGBM dan CatBoost**, dengan fitur historis. SHOS belum dilatih sebagai eksperimen utama tahap ini; ia merupakan arah pengembangan yang kemudian diuji di Milestone 4.
-
-**Laporan PDF final UTS** tersedia dalam paket ZIP Milestone1+Milestone4 yang disusun dari arsip UTS revisi akhir. Laporan tersebut **belum tersedia sebagai PDF di folder GitHub ini**, sebab konektor tidak dapat memindahkan berkas PDF biner dari penyimpanan kerja. Untuk menambahkannya gunakan:
-https://github.com/Nurcholiz-Liu/Akang-M5-SHOS-Machine-Learning/upload/main/Milestone1/laporan
-
-Tanggal commit saat ini mencatat waktu unggah arsip, **bukan** waktu eksperimen awal dijalankan. Rujuk [Milestone4](../Milestone4/) untuk pengembangan model berikutnya.
+Penelitian ini dilanjutkan pada [Milestone 4](../Milestone4/) tanpa mengganti dataset atau masalah prediksi. Tanggal commit GitHub menunjukkan waktu pengarsipan file, bukan bukti kapan eksperimen UTS dilakukan.
