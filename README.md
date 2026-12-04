@@ -5,7 +5,7 @@
 **Dataset:** M5 Walmart (tidak diganti antar milestone)  
 **Pendekatan tambahan:** fitur SHOS (*occurrence–size*, adaptasi), LightGBM, CatBoost, dan Random Forest.
 
-> **Status laporan per 4 Desember 2026:** versi terbaru adalah `Laporan_Akang_Milestone4_Final_Konsisten_Sumber.pdf` (79 halaman), hasil perbaikan audit konsistensi. PDF yang saat ini terunggah di folder [laporan](laporan/) masih **versi terdahulu**, sehingga belum boleh dianggap final. Petunjuk penyelesaiannya ada di [laporan/README.md](laporan/README.md). Notebook dan CSV penuh dari run Colab terbaru masih perlu diekspor agar metrik turunan dapat dihitung tanpa mencampur hasil dua eksekusi. Skrip [audit terbaru](scripts/audit_colab_terbaru.py) telah diperbaiki menggunakan `y_pred >= threshold` dan melaporkan galat per kelas serta minggu nol/positif dari CSV run yang sama.
+> **Status audit 4 Desember 2026:** dokumen Word/PDF terbaru adalah `Laporan_Akang_Milestone4_Audit_Reproduksi_Terpisah` (81 halaman, Lampiran J). Audit terkontrol 13/13 sel berhasil mengulang 655.200 prediksi *run arsip*, tetapi tidak mereproduksi angka Random Forest yang terlihat di screenshot Colab terbaru. Karena itu hasil kedua eksekusi sengaja dipisahkan. [Rincian audit](hasil_eksekusi_mahasiswa/AUDIT_REPRODUKSI_2026-12-04.md). **PDF 81 halaman belum terunggah ke GitHub**; PDF berkas lain di folder laporan adalah versi sebelumnya. Arsip prediksi lengkap dari run Colab terbaru belum diterima sehingga R², galat per kelas, dan bootstrap run terbaru belum dapat diklaim.
 
 > **Status publikasi:** Repositori dibuat dan diisi setelah eksperimen dikerjakan. Riwayat commit di sini mencatat pengarsipan dan pembaruan GitHub, **bukan** tanggal pelaksanaan masing-masing eksperimen. Hasil yang tersedia harus dibedakan dari eksekusi mandiri yang dilakukan mahasiswa.
 
@@ -74,11 +74,12 @@ Output program setelah run di Colab menunjukkan bahwa Random Forest **B1** mengh
 
 ## Berkas yang masih perlu ditambahkan
 
-- [ ] `laporan/Laporan_Milestone4_Akang_Final_Terverifikasi.pdf` (laporan akademik).
+- [ ] Unggah `laporan/Laporan_Akang_Milestone4_Audit_Reproduksi_Terpisah.pdf` (81 halaman). PDF lama sudah ada namun belum mencakup Lampiran J.
 - [ ] Skrip audit dan rekonstruksi dari paket final (untuk eksekusi EDA dari data mentah).
 - [ ] Berkas data input, atau tautan unduhan yang sah + manifest SHA-256 dan instruksi rekonstruksi.
 - [ ] CSV prediksi lengkap **eksekusi Colab terbaru** beserta log yang cocok dengan screenshot dan notebook terbaru.
-- [ ] Bukti `Run All` ulang oleh mahasiswa setelah seluruh dependensi dan data tersedia.
+- [ ] Bukti `Run All` ulang oleh mahasiswa: unduh notebook .ipynb dan prediksi CSV dari run Colab yang sama (run kontrol asisten bukan pengganti).
+- [ ] Untuk mengunduh artefak Colab dalam satu ZIP: jalankan [skrip ekspor bukti](scripts/ekspor_hasil_terbaru_colab.py) di akhir run.
 - [ ] Jurnal pendukung cukup dicantumkan sebagai **referensi dan DOI**, tidak perlu mengunggah PDF berhak cipta.
 
 ## Penggunaan AI dan tanggung jawab penelitian
