@@ -1,27 +1,21 @@
-# Status sinkronisasi laporan dan eksperimen — 4 Desember 2026
+# Berkas laporan dan status pengumpulan
 
-Dokumen laporan **terbaru hasil audit inkonsistensi** bernama:
-- `Laporan_Akang_Milestone4_Final_Konsisten_Sumber.pdf`
-- `Laporan_Akang_Milestone4_Final_Konsisten_Sumber.docx`
+**Dokumen hasil audit terbaru (4 Desember 2026):**
+- `Laporan_Akang_Milestone4_Audit_Reproduksi_Terpisah.pdf`
+- `Laporan_Akang_Milestone4_Audit_Reproduksi_Terpisah.docx`
 
-**PERHATIAN:** PDF `Laporan_Milestone4_Akang_Final_Terverifikasi.pdf` yang sudah ada pada folder ini merupakan **versi sebelumnya**, bukan laporan revisi final di atas. Jangan diklaim sebagai file yang telah sinkron dengan audit terakhir.
+Dokumen ini menjadi **81 halaman** setelah Lampiran J ditambahkan. Lampiran J mencatat secara eksplisit bahwa:
+1. Output Colab terbaru menunjukkan Random Forest B1 MAE validasi 2,0277, test 2,2311, F1 0,8521.
+2. Run All kontrol oleh AI berhasil 13/13 sel dengan 655.200 prediksi tetapi menghasilkan Random Forest B2 MAE validasi 2,026496, B1 MAE test 2,232495, F1 0,852512.
+3. Angka dari dua run tidak boleh dicampur untuk menghitung R², galat per kelas, atau bootstrap.
+4. Sampai CSV prediksi dan notebook hasil Colab terbaru tersedia, hasil analisis tingkat baris Colab terbaru belum dapat diklaim.
 
-Laporan terbaru telah memperbaiki:
-1. Hasil utama Random Forest B1 MAE validasi 2,0277; MAE test 2,2311; F1 terbaru 0,8521.
-2. F1 arsip terdahulu 0,8525 dan confusion matrix historis dipisahkan dari output Colab terbaru.
-3. Tabel analisis per kelas dan minggu nol/positif tidak memakai metrik arsip sebagai hasil terbaru.
-4. R² Random Forest B1/B2 terbaru serta interval galat per deret baru ditandai belum dihitung dari CSV prediksi terbaru.
-5. Ditambahkan matriks bukti per metrik pada Lampiran I.
-6. Aturan threshold positif dari output regresi adalah `y_pred >= threshold`, bukan `>`.
+**Status GitHub:** PDF lama `Laporan_Milestone4_Akang_Final_Terverifikasi.pdf` sudah tersimpan di folder ini, tetapi **PDF versi 81 halaman belum diunggah**. Untuk memperbarui:
+- Unduh laporan PDF terbaru dari percakapan ChatGPT.
+- Kunjungi https://github.com/Nurcholiz-Liu/Akang-M5-SHOS-Machine-Learning/upload/main/laporan
+- Unggah PDF terbaru dan klik **Commit changes**.
+- Periksa bahwa PDF 81 halaman dapat dibuka; jangan menimpa status asal PDF lama sebelum versi terbaru tersedia.
 
-## Cara menuntaskan unggah PDF
-1. Unduh PDF laporan terbaru dari ChatGPT (tautan ada di jawaban penyelesaian revisi).
-2. Kunjungi: https://github.com/Nurcholiz-Liu/Akang-M5-SHOS-Machine-Learning/upload/main/laporan
-3. Pilih `Laporan_Akang_Milestone4_Final_Konsisten_Sumber.pdf`.
-4. Simpan melalui **Commit changes**, lalu pastikan PDF baru muncul di folder ini.
-5. Jangan menghapus versi lama jika diperlukan sebagai jejak audit; cukup tandai sebagai versi sebelumnya.
+Skrip ekspor bukti Colab: [scripts/ekspor_hasil_terbaru_colab.py](../scripts/ekspor_hasil_terbaru_colab.py). Notebook hasil eksekusi siswa .ipynb perlu diunduh secara terpisah dari menu Colab. Gunakan bukti yang benar-benar dijalankan dan dipahami kelompok.
 
-## Status reproduksi lengkap
-Belum ada di repositori **CSV prediksi per baris dari run Colab terbaru** dan notebook .ipynb hasil run mandiri yang sesuai screenshot. Karena itu, perhitungan MAE per kelas, MAE minggu nol/positif, R² Random Forest terbaru serta bootstrap **belum dapat diklaim**. Setelah file prediksi yang benar tersedia, jalankan `scripts/audit_colab_terbaru.py` dan bandingkan metriknya.
-
-Output terdahulu dan screenshot terbaru adalah dua run terpisah, tidak boleh dicampur untuk menghitung metrik turunan. Ini bukan kekurangan untuk ditutupi dengan angka dari arsip lain.
+PDF versi lama disimpan sebagai arsip, bukan laporan final yang terbaru.
